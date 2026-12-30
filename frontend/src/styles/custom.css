@@ -1,0 +1,364 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--magnus-content-bg);
+  color: #1e293b;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-sidebar {
+  width: var(--magnus-sidebar-width);
+  background-color: var(--magnus-sidebar-bg);
+  color: var(--magnus-sidebar-text);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.app-brand {
+  height: var(--magnus-header-height);
+  display: flex;
+  align-items: center;
+  padding: 0 1.25rem;
+  background-color: var(--magnus-primary-dark);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.app-brand:hover {
+  color: #ffffff;
+}
+
+.sidebar-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 1.25rem;
+  color: var(--magnus-sidebar-text);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  font-size: 0.94rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-nav-link:hover,
+.sidebar-nav-link.active {
+  background-color: var(--magnus-sidebar-hover);
+  color: var(--magnus-sidebar-active-text);
+  border-left-color: #63b3ed;
+}
+
+.sidebar-sublink {
+  padding-left: 2.5rem;
+  font-size: 0.89rem;
+}
+
+.sidebar-section-btn {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-header {
+  height: var(--magnus-header-height);
+  background-color: var(--magnus-primary);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  box-shadow: var(--magnus-shadow-sm);
+}
+
+.app-content {
+  flex: 1;
+  padding: 1.5rem;
+}
+
+.content-card {
+  background-color: var(--magnus-surface);
+  border: 1px solid var(--magnus-border);
+  border-top: 3px solid var(--magnus-primary);
+  border-radius: var(--magnus-radius);
+  box-shadow: var(--magnus-shadow-sm);
+  padding: 1.5rem;
+}
+
+.app-footer {
+  background-color: var(--magnus-surface);
+  border-top: 1px solid var(--magnus-border);
+  padding: 0.75rem 1.5rem;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.magnus-stat-card {
+  border: 1px solid var(--magnus-border);
+  border-radius: var(--magnus-radius);
+  background-color: var(--magnus-surface);
+  box-shadow: var(--magnus-shadow-sm);
+  padding: 1.25rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.magnus-stat-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+}
+
+.magnus-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.magnus-sidebar-backdrop {
+  display: none;
+}
+
+.magnus-tabs .nav-link {
+  color: #495057;
+  font-weight: 500;
+}
+
+.magnus-tabs .nav-link.active {
+  color: var(--magnus-primary-dark);
+  border-top: 3px solid var(--magnus-primary);
+}
+
+.magnus-tab-content {
+  border-color: var(--magnus-border) !important;
+}
+
+.magnus-menu-list {
+  border: 1px solid var(--magnus-border);
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+
+.magnus-menu-item {
+  border: 0;
+  border-bottom: 1px solid var(--magnus-border);
+  background-color: var(--magnus-primary);
+  color: #ffffff;
+  padding: 0.65rem 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.magnus-menu-list > li:last-child .magnus-menu-item:last-child {
+  border-bottom: 0;
+}
+
+.magnus-menu-item:hover {
+  background-color: var(--magnus-primary-dark);
+}
+
+.magnus-menu-item:focus-visible {
+  outline: 2px solid #1b4f72;
+  outline-offset: -2px;
+}
+
+.magnus-menu-parent.is-expanded {
+  background-color: var(--magnus-primary-dark);
+}
+
+.magnus-menu-child {
+  background-color: #f8f9fa;
+  color: #212529;
+  padding-left: 1.75rem;
+  font-weight: 400;
+}
+
+.magnus-menu-child:hover {
+  background-color: #e2ecf4;
+}
+
+.magnus-menu-item.active {
+  background-color: #1f5f87;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.magnus-autocomplete-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1050;
+  max-height: 220px;
+  overflow-y: auto;
+  margin-top: 2px;
+}
+
+.magnus-autocomplete-option {
+  cursor: pointer;
+}
+
+.magnus-chip-remove {
+  font-size: 0.65rem;
+}
+
+.magnus-accordion .accordion-button:not(.collapsed) {
+  background-color: #eef6fb;
+  color: var(--magnus-primary-dark);
+  box-shadow: none;
+}
+
+.magnus-accordion .accordion-button:focus {
+  box-shadow: 0 0 0 0.2rem rgba(60, 141, 188, 0.25);
+}
+
+.magnus-image-card {
+  border-color: var(--magnus-border);
+  overflow: hidden;
+}
+
+.magnus-image-thumb-link {
+  display: block;
+  background-color: #f4f6f9;
+}
+
+.magnus-image-thumb {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.magnus-slider-input {
+  max-width: 160px;
+}
+
+.magnus-tooltip-bubble {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1080;
+  pointer-events: none;
+}
+
+.magnus-tooltip-arrow {
+  position: absolute;
+  top: -0.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.magnus-iframe-container {
+  border: 1px solid var(--magnus-border);
+  border-radius: 0.25rem;
+  overflow: hidden;
+  background-color: #f8f9fa;
+}
+
+.magnus-iframe-frame {
+  border: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.magnus-auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #222d32 0%, #367fa9 55%, #3c8dbc 100%);
+}
+
+.magnus-auth-card {
+  border-radius: 0.75rem;
+}
+
+.magnus-auth-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--magnus-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.magnus-auth-info {
+  border-radius: 0.75rem;
+  background: linear-gradient(160deg, #1b4f72 0%, #2c6e9b 100%);
+}
+
+.magnus-auth-demo-box {
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.magnus-auth-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #6c757d;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.magnus-auth-divider::before,
+.magnus-auth-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--magnus-border);
+}
+
+.magnus-auth-divider::before {
+  margin-right: 0.75rem;
+}
+
+.magnus-auth-divider::after {
+  margin-left: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .app-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1045;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    overflow-y: auto;
+  }
+
+  .app-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .magnus-sidebar-backdrop.is-open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1040;
+    background-color: rgba(15, 23, 42, 0.45);
+  }
+}
+
